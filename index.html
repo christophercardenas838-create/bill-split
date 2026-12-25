@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<meta name="description" content="Split a shared bill and see who pays whom.">
+<title>Bill Split</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Bill Split</h1>
+    <p class="sub">Split a shared bill. See who pays whom.</p>
+  </header>
+
+  <section class="card" aria-labelledby="people-title">
+    <h2 id="people-title">People</h2>
+    <form id="person-form" class="inline-form" novalidate>
+      <input id="person-name" type="text" name="name" placeholder="Name" autocomplete="off" autocapitalize="words" maxlength="24" enterkeyhint="done" aria-label="Person name">
+      <button class="btn" type="submit">Add</button>
+    </form>
+    <p id="people-hint" class="hint">Add at least one person.</p>
+    <ul id="people-list" class="chips" aria-label="People"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="expense-title">
+    <h2 id="expense-title">Expenses <span id="expense-total" class="total"></span></h2>
+    <form id="expense-form" novalidate>
+      <label for="payer">Who paid</label>
+      <select id="payer"></select>
+      <label for="amount">Amount</label>
+      <div class="amount-wrap">
+        <span class="cur" aria-hidden="true">$</span>
+        <input id="amount" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" aria-describedby="expense-error">
+      </div>
+      <span class="label" id="share-label">Shared between</span>
+      <div class="seg" role="radiogroup" aria-labelledby="share-label">
+        <label class="seg-opt"><input type="radio" name="split-mode" value="all" checked><span>Everyone</span></label>
+        <label class="seg-opt"><input type="radio" name="split-mode" value="some"><span>Choose people</span></label>
+      </div>
+      <div id="share-picker" class="share-picker" hidden></div>
+      <p id="expense-error" class="error" role="alert" hidden></p>
+      <button class="btn wide add-expense" type="submit">Add expense</button>
+    </form>
+    <ul id="expense-list" class="expenses" aria-label="Expenses"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="results-title">
+    <h2 id="results-title">Settle up</h2>
+    <div id="results-body" aria-live="polite"></div>
+    <div class="actions">
+      <button id="share-btn" class="btn" type="button">Share</button>
+      <button id="reset-btn" class="btn ghost" type="button">Start over</button>
+    </div>
+  </section>
+
+  <noscript><p class="hint">Bill Split needs JavaScript to run.</p></noscript>
+</main>
+<p id="toast" class="toast" role="status" aria-live="polite"></p>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
