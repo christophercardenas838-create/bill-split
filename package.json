@@ -1,0 +1,11 @@
+{
+  "name": "bill-split",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Split a shared bill and see who pays whom. No backend, no build step.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node test.mjs"
+  }
+}
